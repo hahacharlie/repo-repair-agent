@@ -83,7 +83,10 @@ class ExecutionTests(unittest.TestCase):
             return run_command(command, cwd, timeout)
 
         with tempfile.TemporaryDirectory() as directory:
-            root = Path(directory) / "repo"
+            # macOS exposes temporary folders through both /var and
+            # /private/var. Resolve the test root so expected paths use the
+            # same canonical form as repair().
+            root = (Path(directory) / "repo").resolve()
             shutil.copytree(BROKEN_REPO, root)
             shutil.rmtree(root / ".venv", ignore_errors=True)
             (root / "requirements.txt").write_text("example-package\n")
