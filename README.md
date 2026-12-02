@@ -404,10 +404,8 @@ Windows.
 ## Final submission
 
 - Final branch: [`main`](https://github.com/hahacharlie/repo-repair-agent/tree/main)
-- Final implementation and evaluation commit: add the commit link after the
-  final evaluation files and documentation are committed.
-
-The commit link is added as the last documentation update before submission.
+- Final implementation and evaluation commit:
+  [`1be9efb26b47bccd912422dd7e19dfe2c9060a9c`](https://github.com/hahacharlie/repo-repair-agent/commit/1be9efb26b47bccd912422dd7e19dfe2c9060a9c)
 
 ## Team contributions
 
