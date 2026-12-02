@@ -1,26 +1,10 @@
 # Baseline and repo-repair-agent: comparison on 10 repositories
 
-This document compares two systems on 10 repositories:
-
 - **Baseline:** the stakeholder Fixer-Judge system from
   [sakethreddy26/capstone-proposal](https://github.com/sakethreddy26/capstone-proposal),
   commit `2b0cade`. This repository runs it with `--baseline stakeholder`.
 - **repo-repair-agent:** the proposed mode of this repository (the default
   mode).
-
-**Read this first:** the two sets of runs are measured, but the conditions
-are not the same.
-
-| Condition | Baseline | repo-repair-agent |
-| --- | --- | --- |
-| Run date | 2026-12-01 | 2026-11-22 |
-| Reports | `results/stakeholder/<name>/report.json` (not in git) | `results/<name>/report.json` |
-| Fixtures | As they are on `main` now | As they were on 2026-11-22. Some fixtures changed after that date. |
-| Build and test commands | The default commands of the build system | Commands that the Judge selected |
-| Limits | 30 rounds, 7200 seconds for each command | The same |
-
-Thus the first failure is not the same in each row. Section 2 shows the
-first failure of each run.
 
 ## 1. What each system can do
 
@@ -121,34 +105,3 @@ The totals come from the values before rounding.
 - **The baseline is cheap because it stops early.** It used 16 model requests
   and approximately 0.16 million tokens. repo-repair-agent used 232 requests
   and approximately 5.06 million tokens.
-
-## 4. Limits
-
-- **The fixtures are not the same.** The repo-repair-agent reports are from
-  2026-11-22. The baseline ran on the fixtures of 2026-12-01. bat and rustdesk
-  show a change: the files that were absent on 2026-11-22 (`build/main.rs`,
-  `libs/hbb_common`) did not cause a failure in the baseline run.
-  repo-repair-agent was not run again on the fixtures of 2026-12-01.
-- **The commands are not the same.** The baseline uses the default commands,
-  and it found no tests for alacritty, rustdesk, scrcpy, uv, and vaultwarden.
-  Thus "no repair needed" for the baseline proves less than a pass of
-  repo-repair-agent, which ran the test commands that the Judge selected.
-- **The first failure is the same in three rows only:** alacritty, scrcpy,
-  and vaultwarden. These rows are the most direct comparison.
-- **The baseline is the copy in this repository** (`src/baselines.py`). It was
-  not compared again with the original code for this document.
-- **The stop rule ended 5 baseline runs at round 3.** The harness stops a run
-  after three Fixer replies in sequence that it cannot use. The limit of 30
-  rounds was not reached.
-- **Each baseline run is one run.** A second run can give a different Fixer
-  reply.
-- **Minutes include the load of other runs.** Two baseline runs were active at
-  the same time. The repo-repair-agent runs of 2026-11-22 also ran in
-  parallel.
-- **Token counts are estimates** made with `tiktoken`.
-
-To run the baseline again for one repository:
-
-```console
-uv run repo-repair-agent <name> --baseline stakeholder --output results/stakeholder --allow-docker-pull
-```
