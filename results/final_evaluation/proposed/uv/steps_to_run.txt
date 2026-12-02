@@ -1,0 +1,14 @@
+1. Set up the environment (run in order):
+   - cargo install cargo-nextest --locked (no root needed)
+   - cargo run python install (no root needed)
+   - apt-get update && apt-get install -y git-lfs (requires root)
+   - apt-get update && apt-get install -y openssh-client (requires root)
+   - apt-get update && apt-get install -y nodejs npm (requires root)
+
+2. Install dependencies: cargo fetch
+
+3. Build the project: cargo build
+
+4. Run the application: cargo run
+
+No tests are present, so no test step is needed.

@@ -1,0 +1,8 @@
+1. Install FFmpeg and SDL3 development libraries (root):
+   apt-get update && apt-get install -y libavformat-dev libavcodec-dev libavutil-dev libswresample-dev libsdl3-dev libusb-1.0-0-dev libavdevice-dev pkg-config
+2. Install Java JDK (root):
+   apt-get update && apt-get install -y default-jdk
+3. Source the project environment, then configure and build with Meson:
+   . env && meson setup build && meson compile -C build
+4. Run the test suite:
+   . env && meson test -C build

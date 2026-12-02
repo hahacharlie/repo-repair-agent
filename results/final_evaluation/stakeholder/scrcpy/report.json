@@ -1,0 +1,245 @@
+{
+  "status": "failed",
+  "reason": "Stakeholder COMMAND is not a supported package install",
+  "pipeline": "stakeholder",
+  "history": [
+    {
+      "error": "ModelResponseError"
+    },
+    {
+      "error": "ModelResponseError"
+    },
+    {
+      "error": "ModelResponseError"
+    }
+  ],
+  "diff": "",
+  "fixed_files": [],
+  "model_requests": [
+    {
+      "agent": "fixer",
+      "model": "qwen3-coder-30b-a3b-instruct",
+      "request_bytes": 17143,
+      "agent_time_budget_seconds": 7200,
+      "local_token_usage": {
+        "source": "tiktoken_cl100k_base_estimate",
+        "prompt_tokens": 5195,
+        "completion_tokens": 52,
+        "total_tokens": 5247,
+        "encoding": "cl100k_base"
+      },
+      "headers_seconds": 0.27,
+      "request_id": "605b648d-b93e-4cd7-bae4-5afff2f20359",
+      "first_content_seconds": 2.07,
+      "finish_reason": "stop",
+      "usage": {
+        "co2_g": 0.347299,
+        "completion_tokens": 53,
+        "energy_wh": 1.030561,
+        "prompt_tokens": 4633,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "created_cache_tokens": 4608
+        },
+        "total_tokens": 4686
+      },
+      "content_chars": 175,
+      "elapsed_seconds": 2.55,
+      "agent_time_used_seconds": 2.55,
+      "agent_time_remaining_seconds": 7197.45
+    },
+    {
+      "agent": "fixer",
+      "model": "qwen3-coder-30b-a3b-instruct",
+      "request_bytes": 17166,
+      "agent_time_budget_seconds": 7200,
+      "local_token_usage": {
+        "source": "tiktoken_cl100k_base_estimate",
+        "prompt_tokens": 5203,
+        "completion_tokens": 2757,
+        "total_tokens": 7960,
+        "encoding": "cl100k_base"
+      },
+      "headers_seconds": 0.08,
+      "request_id": "d48939d9-13d4-43aa-941a-ef017aeffd32",
+      "first_content_seconds": 2.41,
+      "finish_reason": "stop",
+      "usage": {
+        "co2_g": 4.452387,
+        "completion_tokens": 2798,
+        "energy_wh": 13.211829,
+        "prompt_tokens": 4641,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "created_cache_tokens": 4608
+        },
+        "total_tokens": 7439
+      },
+      "content_chars": 10367,
+      "elapsed_seconds": 32.59,
+      "agent_time_used_seconds": 35.15,
+      "agent_time_remaining_seconds": 7164.85
+    },
+    {
+      "agent": "fixer",
+      "model": "qwen3-coder-30b-a3b-instruct",
+      "request_bytes": 17199,
+      "agent_time_budget_seconds": 7200,
+      "local_token_usage": {
+        "source": "tiktoken_cl100k_base_estimate",
+        "prompt_tokens": 5216,
+        "completion_tokens": 113,
+        "total_tokens": 5329,
+        "encoding": "cl100k_base"
+      },
+      "headers_seconds": 0.08,
+      "request_id": "57919fdb-ff1d-446a-8505-caf631d869a5",
+      "first_content_seconds": 2.21,
+      "finish_reason": "stop",
+      "usage": {
+        "co2_g": 0.43957,
+        "completion_tokens": 114,
+        "energy_wh": 1.304361,
+        "prompt_tokens": 4652,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "created_cache_tokens": 4608
+        },
+        "total_tokens": 4766
+      },
+      "content_chars": 449,
+      "elapsed_seconds": 3.3,
+      "agent_time_used_seconds": 38.45,
+      "agent_time_remaining_seconds": 7161.55
+    }
+  ],
+  "repository": {
+    "language": "c",
+    "build_system": "meson",
+    "docker_image": "repo-repair/sandbox:latest",
+    "python_requirement": null,
+    "requires_linux": false,
+    "entry": "meson.build",
+    "tests": [],
+    "test_command": null,
+    "build_command": [
+      "sh",
+      "-c",
+      "meson setup build && meson compile -C build"
+    ]
+  },
+  "execution_backend": "docker",
+  "docker": {
+    "image": "repo-repair/sandbox:latest",
+    "availability": {
+      "command": [
+        "docker",
+        "info",
+        "--format",
+        "{{.ServerVersion}}"
+      ],
+      "exit_code": 0,
+      "stdout": "25.0.3\n",
+      "stderr": "",
+      "timeout": false
+    },
+    "image_status": {
+      "command": [
+        "docker",
+        "image",
+        "inspect",
+        "repo-repair/sandbox:latest"
+      ],
+      "exit_code": 0,
+      "stdout": "[\n    {\n        \"Id\": \"sha256:8bf47636d38d63c75f0a4f910dd14dbc3a7b52cdf28136c0f69588c6554384fa\",\n        \"RepoTags\": [\n            \"repo-repair/sandbox:latest\"\n        ],\n        \"RepoDigests\": [],\n        \"Parent\": \"\",\n        \"Comment\": \"buildkit.dockerfile.v0\",\n        \"Created\": \"2026-12-02T04:08:58.498032524-07:00\",\n        \"Container\": \"\",\n        \"ContainerConfig\": {\n            \"Hostname\": \"\",\n            \"Domainname\": \"\",\n            \"User\": \"\",\n            \"AttachStdin\": false,\n            \"AttachStdout\": false,\n            \"AttachStderr\": false,\n            \"Tty\": false,\n            \"OpenStdin\": false,\n            \"StdinOnce\": false,\n            \"Env\": null,\n            \"Cmd\": null,\n            \"Image\": \"\",\n            \"Volumes\": null,\n            \"WorkingDir\": \"\",\n            \"Entrypoint\": null,\n            \"OnBuild\": null,\n            \"Labels\": null\n        },\n        \"DockerVersion\": \"\",\n        \"Author\": \"\",\n        \"Config\": {\n            \"Hostname\": \"\",\n            \"Domainname\": \"\",\n            \"User\": \"\",\n            \"AttachStdin\": false,\n            \"AttachStdout\": false,\n            \"AttachStderr\": false,\n            \"Tty\": false,\n            \"OpenStdin\": false,\n            \"StdinOnce\": false,\n            \"Env\": [\n                \"PATH=/usr/local/cargo/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin\",\n                \"DEBIAN_FRONTEND=noninteractive\",\n                \"GOTOOLCHAIN=auto\",\n                \"RUSTUP_HOME=/usr/local/rustup\",\n                \"CARGO_HOME=/usr/local/cargo\"\n            ],\n            \"Cmd\": [\n                \"/bin/bash\"\n            ],\n            \"Image\": \"\",\n            \"Volumes\": null,\n            \"WorkingDir\": \"\",\n            \"Entrypoint\": null,\n            \"OnBuild\": null,\n            \"Labels\": {\n                \"org.opencontainers.image.created\": \"2026-11-23T15:48:40.751463+00:00\",\n                \"org.opencontainers.image.description\": \"The Ubuntu container image maintained by Canonical\\n\\nUbuntu is a Debian-based Linux operating system that runs from the desktop to the cloud, to all your internet connected things.\\nIt is the world's most popular operating system across public clouds and OpenStack clouds.\\nIt is the number one platform for containers; from Docker to Kubernetes to LXD, Ubuntu can run your containers at scale.\\nFast, secure and simple, Ubuntu powers millions of PCs worldwide.\\n\",\n                \"org.opencontainers.image.title\": \"ubuntu\",\n                \"org.opencontainers.image.version\": \"26.04\"\n            }\n        },\n        \"Architecture\": \"amd64\",\n        \"Os\": \"linux\",\n        \"Size\": 1765344394,\n        \"GraphDriver\": {\n            \"Data\": {\n                \"LowerDir\": \"/data/docker/overlay2/l05iwqxgtgrw4acrn2wnie1ca/diff:/data/docker/overlay2/7c29d9c4f68fa957130558c0e2e7d9b5414086905346abc9b9b5e4202b072eef/diff:/data/docker/overlay2/8acbac9b9b57e388430473e86852fd18b62953823ec51ec058bea1bc8f36513b/diff\",\n                \"MergedDir\": \"/data/docker/overlay2/tetmyxhquwudod5fwh39wyl2z/merged\",\n                \"UpperDir\": \"/data/docker/overlay2/tetmyxhquwudod5fwh39wyl2z/diff\",\n                \"WorkDir\": \"/data/docker/overlay2/tetmyxhquwudod5fwh39wyl2z/work\"\n            },\n            \"Name\": \"overlay2\"\n        },\n        \"RootFS\": {\n            \"Type\": \"layers\",\n            \"Layers\": [\n                \"sha256:3c7800c452bd4c947dec045a278222202f8c9ab67626452146456aa02ca85676\",\n                \"sha256:2faec1a7ba5675d02a8054de36490762767e2835908df06b02bb211480fea98c\",\n                \"sha256:5961e71dce772c9603723e9265f856dbc0531e19976e2d90d3ca8228d2c32e56\",\n                \"sha256:83b9bd6fcf1111ff8e16f7d4b5f18b7c14f6fd126f4b36fb3f0118b092e401c4\"\n            ]\n        },\n        \"Metadata\": {\n            \"LastTagTime\": \"2026-12-02T04:09:05.16918959-07:00\"\n        }\n    }\n]\n",
+      "stderr": "",
+      "timeout": false
+    },
+    "mount_check": {
+      "command": [
+        "test",
+        "-f",
+        "meson.build"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "",
+      "timeout": false
+    }
+  },
+  "environment_setup": {
+    "command": [
+      "true"
+    ],
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": "",
+    "timeout": false
+  },
+  "initial": {
+    "app": {
+      "command": [
+        "sh",
+        "-c",
+        "meson setup build && meson compile -C build"
+      ],
+      "exit_code": 1,
+      "stdout": "The Meson build system\nVersion: 1.10.1\nSource dir: /workspace/scrcpy\nBuild dir: /workspace/scrcpy/build\nBuild type: native build\nProject name: scrcpy\nProject version: 5.0.1\nC compiler for the host machine: cc (gcc 15.2.0 \"cc (Ubuntu 15.2.0-16ubuntu1) 15.2.0\")\nC linker for the host machine: cc ld.bfd 2.46\nHost machine cpu family: x86_64\nHost machine cpu: x86_64\nFound pkg-config: YES (/usr/bin/pkg-config) 2.5.1\nFound CMake: /usr/bin/cmake (4.2.3)\nRun-time dependency libavformat found: NO (tried pkgconfig and cmake)\n\napp/meson.build:146:4: ERROR: Dependency \"libavformat\" not found, tried pkgconfig and cmake\n\nA full log can be found at /workspace/scrcpy/build/meson-logs/meson-log.txt\n",
+      "stderr": "",
+      "timeout": false
+    },
+    "tests": null
+  },
+  "explorations": 0,
+  "final": {
+    "app": {
+      "command": [
+        "sh",
+        "-c",
+        "meson setup build && meson compile -C build"
+      ],
+      "exit_code": 1,
+      "stdout": "The Meson build system\nVersion: 1.10.1\nSource dir: /workspace/scrcpy\nBuild dir: /workspace/scrcpy/build\nBuild type: native build\nProject name: scrcpy\nProject version: 5.0.1\nC compiler for the host machine: cc (gcc 15.2.0 \"cc (Ubuntu 15.2.0-16ubuntu1) 15.2.0\")\nC linker for the host machine: cc ld.bfd 2.46\nHost machine cpu family: x86_64\nHost machine cpu: x86_64\nFound pkg-config: YES (/usr/bin/pkg-config) 2.5.1\nFound CMake: /usr/bin/cmake (4.2.3)\nRun-time dependency libavformat found: NO (tried pkgconfig and cmake)\n\napp/meson.build:146:4: ERROR: Dependency \"libavformat\" not found, tried pkgconfig and cmake\n\nA full log can be found at /workspace/scrcpy/build/meson-logs/meson-log.txt\n",
+      "stderr": "",
+      "timeout": false
+    },
+    "tests": null
+  },
+  "steps_to_run": "Run these commands from the repository root.\n\n1. Build: sh -c meson setup build && meson compile -C build",
+  "steps_source": "stakeholder_baseline",
+  "metrics": {
+    "wall_clock_seconds": 40.66,
+    "model_api_seconds": 38.45,
+    "model_request_count": 3,
+    "token_usage": {
+      "source": "tiktoken_cl100k_base_estimate",
+      "available": true,
+      "prompt_tokens": 15614,
+      "completion_tokens": 2922,
+      "total_tokens": 18536
+    },
+    "token_usage_by_agent": {
+      "fixer": {
+        "source": "tiktoken_cl100k_base_estimate",
+        "available": true,
+        "prompt_tokens": 15614,
+        "completion_tokens": 2922,
+        "total_tokens": 18536
+      },
+      "judge": {
+        "source": "no_model_requests",
+        "available": true,
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "total_tokens": 0
+      }
+    },
+    "correct_repair_rate": {
+      "correct_repairs": 0,
+      "evaluated_runs": 1,
+      "percentage": 0.0,
+      "note": "no_tests_found"
+    }
+  },
+  "agent_log_file": "agent_logs.json"
+}

@@ -153,6 +153,12 @@ table are documented in [EVALUATION_RESULTS.md](EVALUATION_RESULTS.md).
 The actual LazyGit environment failure and its successful verification are
 documented in [FAILURE_ANALYSIS.md](FAILURE_ANALYSIS.md).
 
+In the measured final evaluation, the proposed system completed both selected
+multi-issue repositories: `uv` finished with all 5,607 tests passing, and
+`scrcpy` finished with all 12 tests passing. Neither baseline produced a
+verified repair for either repository. Exact outcomes, tokens, runtimes, and
+evaluation conditions are reported in `EVALUATION_RESULTS.md`.
+
 Run the proposed system:
 
 ```console
@@ -392,13 +398,16 @@ repair-agent code under `src/`.
 uv run python -m unittest discover -s tests -v
 ```
 
+Verification on December 2, 2026: all 95 repair-agent tests passed on Linux and
+Windows.
+
 ## Final submission
 
-- Final branch: `FINAL_BRANCH_TO_BE_ADDED`
-- Final commit: `FINAL_COMMIT_TO_BE_ADDED`
+- Final branch: [`main`](https://github.com/hahacharlie/repo-repair-agent/tree/main)
+- Final implementation and evaluation commit: add the commit link after the
+  final evaluation files and documentation are committed.
 
-Replace both placeholders after all evaluation results and documentation have
-been committed and pushed.
+The commit link is added as the last documentation update before submission.
 
 ## Team contributions
 

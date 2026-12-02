@@ -52,17 +52,54 @@ results table.
 
 ## Results
 
-Replace `Pending` with values from each generated `report.json` after all six
-runs finish.
-
 | Repository | Pipeline | Tasks repaired | Correct repair rate | Total tokens | Total runtime | Repair rounds | Result |
 |---|---|---:|---:|---:|---:|---:|---|
-| `uv` | Proposed | Pending | Pending | Pending | Pending | Pending | Pending |
-| `uv` | Stakeholder baseline | Pending | Pending | Pending | Pending | Pending | Pending |
-| `uv` | Fixer-only baseline | Pending | Pending | Pending | Pending | Pending | Pending |
-| `scrcpy` | Proposed | Pending | Pending | Pending | Pending | Pending | Pending |
-| `scrcpy` | Stakeholder baseline | Pending | Pending | Pending | Pending | Pending | Pending |
-| `scrcpy` | Fixer-only baseline | Pending | Pending | Pending | Pending | Pending | Pending |
+| `uv` | Proposed | 6/6 | 100.00% (1/1) | 292,356 | 1689.27s | 6 | Passed: build and 5,607 tests passed |
+| `uv` | Stakeholder baseline | 0/6 | N/A (0/0) | 0 | 71.47s | 0 | Execution only: tests were not detected |
+| `uv` | Fixer-only baseline | 0/6 | N/A (0/0) | 0 | 70.93s | 0 | Execution only: tests were not detected |
+| `scrcpy` | Proposed | 3/3 | 100.00% (1/1) | 574,690 | 1545.76s | 7 | Passed: build and 12 tests passed |
+| `scrcpy` | Stakeholder baseline | 0/3 | 0.00% (0/1) | 18,536 | 40.66s | 3 | Failed: unsupported package-install response |
+| `scrcpy` | Fixer-only baseline | 0/3 | 0.00% (0/1) | 105,408 | 489.00s | 4 | Execution only: build passed, but tests were not detected |
+
+The task counts describe the known sequential blockers in each repository.
+Correct Repair Rate is calculated at the repository-run level by the repair
+agent. A run is correct only when an original failure is observed, the final
+application or build passes, and the detected tests pass. A run in which the
+pipeline does not detect the test command is not treated as a verified repair.
+Repair rounds are the action or failed-response records stored in
+`report.json` history.
+
+## Results analysis
+
+The proposed system was the only pipeline that produced verified results for
+both repositories. For `uv`, it installed the missing tools required by the
+documented test workflow; the final build passed and all 5,607 tests passed.
+For `scrcpy`, it prepared the native libraries, Java, and Android SDK; the
+final build passed and all 12 Meson tests passed.
+
+The Stakeholder and Fixer-only baselines ran `cargo build` successfully for
+`uv` but did not detect or run the repository's `cargo nextest` command. Their
+reports therefore show `execution_only` and Correct Repair Rate `N/A`, rather
+than a successful repair.
+
+On `scrcpy`, the Stakeholder baseline stopped after three responses that could
+not be converted into a supported package-install action. The Fixer-only
+baseline downloaded a prebuilt server and made the build pass, but it did not
+detect or run the tests, so its Correct Repair Rate was 0%. In the proposed
+run, the Judge rejected the same prebuilt-server approach because it bypassed
+the Android server build. The Fixer then configured the Android SDK and
+completed the intended build and tests.
+
+The proposed pipeline used more tokens and runtime than both baselines. That
+additional cost came from command planning, repository exploration, Judge
+review, environment preparation, and repeated verification. The baseline
+runs used fewer resources because they either stopped early or did not perform
+the required tests, so their lower cost does not represent an equivalent
+verified repair.
+
+These measurements are one run for each pipeline and repository combination.
+They support the comparison for these two multi-issue repositories but do not
+claim that the same performance will hold for every repository.
 
 ## Evaluation conditions
 
@@ -81,3 +118,7 @@ runs finish.
 - Proposed: `results/final_evaluation/proposed/<repository>/report.json`
 - Stakeholder: `results/final_evaluation/stakeholder/<repository>/report.json`
 - Fixer-only: `results/final_evaluation/fixer-only/<repository>/report.json`
+
+The committed `report.json` files provide the structured execution evidence.
+Agent Logs remain local because they can contain repository source code and
+are excluded by `.gitignore`.
