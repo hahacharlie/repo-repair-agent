@@ -26,6 +26,8 @@ dependency, build, and execution problems.
 
 One issue is counted as one evaluation task. A task is successful only when its
 failure is resolved and the available application, build, and test checks pass.
+The evaluation contains two repository samples, nine known sequential issues,
+and six total runs: one run for each repository and pipeline combination.
 
 ## Run the evaluation
 
@@ -100,6 +102,20 @@ verified repair.
 These measurements are one run for each pipeline and repository combination.
 They support the comparison for these two multi-issue repositories but do not
 claim that the same performance will hold for every repository.
+
+## Success criteria
+
+The final success criteria require the original failure to be resolved, the
+application or build to pass, all detected tests to pass, and the tests to
+remain unchanged. The proposed system met all four criteria on both `uv` and
+`scrcpy`: their original failures were removed, both builds passed, all 5,607
+`uv` tests and all 12 `scrcpy` tests passed, and no test files were changed.
+
+Neither baseline produced a verified repair. Both baselines built `uv` but did
+not detect or run its tests. On `scrcpy`, the Stakeholder baseline failed before
+the build completed, while the Fixer-only baseline built the repository but did
+not detect or run its tests. Therefore, those runs did not satisfy the complete
+success criteria even when a build passed.
 
 ## Evaluation conditions
 
