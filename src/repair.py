@@ -897,7 +897,7 @@ def _repair(
                     + type(error).__name__ + ")")
                 model_failures += 1
                 if (isinstance(error, AgentTimeLimitError)
-                        or model_failures >= 3):
+                        or model_failures >= ct.MODEL_HTTP_MAX_ATTEMPTS):
                     break
                 if isinstance(error, urllib.error.HTTPError):
                     # The model server is busy; give it time.
@@ -1242,7 +1242,7 @@ def _repair(
                         + type(error).__name__ + ")")
                 model_failures += 1
                 if (isinstance(error, AgentTimeLimitError)
-                        or model_failures >= 3):
+                        or model_failures >= ct.MODEL_HTTP_MAX_ATTEMPTS):
                     break
         else:
             # The loop used every round; keep the last problem for the user.
