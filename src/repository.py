@@ -11,6 +11,13 @@ import constants as ct
 # package that is named, for example, "results".
 IGNORED = {".git", ".venv", "venv", "__pycache__", "node_modules", ".home"}
 
+# These folders can contain bundled or generated C/C++ files even when the
+# repository itself uses another language. Do not use them to infer the
+# language of a Makefile-only repository.
+LANGUAGE_DETECTION_IGNORED = IGNORED | {
+    "build", "dist", "target", "vendor", "third_party", "external", "deps",
+}
+
 # Build and configuration files that a repair may need in any language.
 BUILD_FILES = {
     ".toml", ".json", ".yaml", ".yml", ".cfg", ".ini", ".txt", ".cmake",
@@ -107,7 +114,19 @@ def detect_repository(root):
     if any(root.glob("*.py")):
         return "python", "python", ct.DEFAULT_PYTHON_IMAGE
     if (root / "Makefile").is_file():
-        return "c", "make", TOOLCHAINS["make"]["image"]
+        # A Makefile is not language-specific. Accept it only when the
+        # repository's own implementation files identify supported C/C++.
+        source_suffixes = set()
+        for path in root.rglob("*"):
+            if (not path.is_file()
+                    or LANGUAGE_DETECTION_IGNORED.intersection(
+                        path.relative_to(root).parts)):
+                continue
+            source_suffixes.add(path.suffix.lower())
+        if source_suffixes & {".cc", ".cpp", ".cxx"}:
+            return "cpp", "make", TOOLCHAINS["make"]["image"]
+        if ".c" in source_suffixes:
+            return "c", "make", TOOLCHAINS["make"]["image"]
     return "unknown", "unknown", ct.SANDBOX_IMAGE
 
 

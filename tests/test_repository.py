@@ -68,6 +68,35 @@ class DetectionTests(unittest.TestCase):
                 self.assertEqual(
                     detect_repository(root)[:2], (language, build_system))
 
+    def test_makefile_uses_c_or_cpp_implementation_files_for_language(self):
+        cases = (
+            ({"Makefile": "", "src/main.c": ""}, "c", "make"),
+            ({"Makefile": "", "src/main.cpp": ""}, "cpp", "make"),
+            # A mixed C/C++ project needs the C++ toolchain classification.
+            ({"Makefile": "", "main.c": "", "lib/helper.cc": ""},
+             "cpp", "make"),
+        )
+        for files, language, build_system in cases:
+            folder, root = make_repo(files)
+            with folder, self.subTest(files=sorted(files)):
+                self.assertEqual(
+                    detect_repository(root)[:2], (language, build_system))
+
+    def test_makefile_does_not_make_unsupported_repository_look_like_c(self):
+        cases = (
+            {"Makefile": ""},
+            {"Makefile": "", "src/Main.java": ""},
+            {"Makefile": "", "src/index.js": ""},
+            # Bundled C code is not evidence that the project itself is C.
+            {"Makefile": "", "vendor/library.c": "", "src/Main.java": ""},
+            {"Makefile": "", "build/generated.cpp": "", "src/index.js": ""},
+        )
+        for files in cases:
+            folder, root = make_repo(files)
+            with folder, self.subTest(files=sorted(files)):
+                self.assertEqual(
+                    detect_repository(root)[:2], ("unknown", "unknown"))
+
     def test_cargo_repository_gets_build_and_test_commands(self):
         folder, root = make_repo({
             "Cargo.toml": "[package]\nname = \"demo\"\n",
