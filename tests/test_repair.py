@@ -159,7 +159,9 @@ class RepairTests(unittest.TestCase):
 
     def test_repository_symlinks_must_resolve_inside_the_repository(self):
         with tempfile.TemporaryDirectory() as directory:
-            base = Path(directory)
+            # Canonicalize the macOS /var -> /private/var temporary path so
+            # the mocked paths match the resolved repository root.
+            base = Path(directory).resolve()
             root = base / "repo"
             root.mkdir()
             target = root / "target.txt"
