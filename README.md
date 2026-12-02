@@ -405,7 +405,7 @@ Windows.
 
 - Final branch: [`main`](https://github.com/hahacharlie/repo-repair-agent/tree/main)
 - Final implementation and evaluation commit:
-  [`b4b7f9bdecde4eccbb601482e2932c7095039dbd`](https://github.com/hahacharlie/repo-repair-agent/commit/b4b7f9bdecde4eccbb601482e2932c7095039dbd)
+  [`babbc5989c5d194fd51f3406141a4bf33d55ef23`](https://github.com/hahacharlie/repo-repair-agent/commit/babbc5989c5d194fd51f3406141a4bf33d55ef23)
 
 ## Team contributions
 
