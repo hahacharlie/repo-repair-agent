@@ -150,6 +150,8 @@ so check it before sharing it. Git ignores this file.
 
 The final evaluation procedure, datasets, conditions, commands, and results
 table are documented in [EVALUATION_RESULTS.md](EVALUATION_RESULTS.md).
+The actual LazyGit environment failure and its successful verification are
+documented in [FAILURE_ANALYSIS.md](FAILURE_ANALYSIS.md).
 
 Run the proposed system:
 

@@ -1,0 +1,371 @@
+{
+  "status": "passed",
+  "reason": "No errors found; no repair was needed",
+  "pipeline": "proposed",
+  "history": [],
+  "diff": "",
+  "fixed_files": [],
+  "model_requests": [
+    {
+      "agent": "judge",
+      "model": "qwen3-235b-a22b",
+      "request_bytes": 62103,
+      "agent_time_budget_seconds": 7200,
+      "local_token_usage": {
+        "source": "tiktoken_cl100k_base_estimate",
+        "prompt_tokens": 20375,
+        "completion_tokens": 30,
+        "total_tokens": 20405,
+        "encoding": "cl100k_base"
+      },
+      "headers_seconds": 0.28,
+      "request_id": "9d6927cf-0e61-40d0-ad5e-243723be3332",
+      "first_content_seconds": 3.52,
+      "finish_reason": "stop",
+      "usage": {
+        "co2_g": 5.160251,
+        "completion_tokens": 31,
+        "energy_wh": 15.312316,
+        "prompt_tokens": 18247,
+        "prompt_tokens_details": {
+          "cached_tokens": 18176,
+          "created_cache_tokens": 0
+        },
+        "total_tokens": 18278
+      },
+      "content_chars": 116,
+      "elapsed_seconds": 4.86,
+      "agent_time_used_seconds": 4.86,
+      "agent_time_remaining_seconds": 7195.14
+    }
+  ],
+  "repository": {
+    "language": "go",
+    "build_system": "go",
+    "docker_image": "repo-repair/sandbox:latest",
+    "python_requirement": null,
+    "requires_linux": true,
+    "entry": "go.mod",
+    "tests": [
+      "pkg/cheatsheet/generate_test.go",
+      "pkg/commands/direnv/direnv_test.go",
+      "pkg/commands/git_cmd_obj_builder_test.go",
+      "pkg/commands/git_cmd_obj_runner_test.go",
+      "pkg/commands/git_commands/ahead_behind_test.go",
+      "pkg/commands/git_commands/branch_loader_test.go",
+      "pkg/commands/git_commands/branch_test.go",
+      "pkg/commands/git_commands/commit_file_loader_test.go",
+      "pkg/commands/git_commands/commit_loader_test.go",
+      "pkg/commands/git_commands/commit_test.go",
+      "pkg/commands/git_commands/config_test.go",
+      "pkg/commands/git_commands/deps_test.go",
+      "pkg/commands/git_commands/file_loader_test.go",
+      "pkg/commands/git_commands/file_test.go",
+      "pkg/commands/git_commands/flow_test.go",
+      "pkg/commands/git_commands/git_command_builder_test.go",
+      "pkg/commands/git_commands/github_test.go",
+      "pkg/commands/git_commands/rebase_test.go",
+      "pkg/commands/git_commands/ref_ancestry_test.go",
+      "pkg/commands/git_commands/reflog_commit_loader_test.go",
+      "pkg/commands/git_commands/remote_loader_test.go",
+      "pkg/commands/git_commands/repo_paths_test.go",
+      "pkg/commands/git_commands/stash_loader_test.go",
+      "pkg/commands/git_commands/stash_test.go",
+      "pkg/commands/git_commands/status_test.go",
+      "pkg/commands/git_commands/submodule_test.go",
+      "pkg/commands/git_commands/sync_test.go",
+      "pkg/commands/git_commands/tag_loader_test.go",
+      "pkg/commands/git_commands/version_test.go",
+      "pkg/commands/git_commands/working_tree_test.go",
+      "pkg/commands/git_commands/worktree_loader_test.go",
+      "pkg/commands/git_config/cached_git_config_test.go",
+      "pkg/commands/hosting_service/hosting_service_test.go",
+      "pkg/commands/models/commit_test.go",
+      "pkg/commands/oscommands/cmd_obj_runner_test.go",
+      "pkg/commands/oscommands/cmd_obj_test.go",
+      "pkg/commands/oscommands/new_shell_windows_test.go",
+      "pkg/commands/oscommands/os_default_test.go",
+      "pkg/commands/oscommands/os_test.go",
+      "pkg/commands/oscommands/os_windows_test.go",
+      "pkg/commands/oscommands/pipeline_test.go",
+      "pkg/commands/oscommands/pty_windows_test.go",
+      "pkg/commands/patch/patch_builder_test.go",
+      "pkg/commands/patch/patch_test.go",
+      "pkg/config/app_config_test.go",
+      "pkg/config/color_patterns_test.go",
+      "pkg/config/diff_renderer_config_manager_test.go",
+      "pkg/config/editor_presets_test.go",
+      "pkg/config/github_pull_request_cache_test.go",
+      "pkg/config/keybinding_test.go",
+      "pkg/config/keynames_test.go",
+      "pkg/config/theme_config_test.go",
+      "pkg/config/user_config_validation_test.go",
+      "pkg/gocui/block_events_test.go",
+      "pkg/gocui/color_scheme_test.go",
+      "pkg/gocui/double_click_test.go",
+      "pkg/gocui/escape_test.go",
+      "pkg/gocui/flush_test.go",
+      "pkg/gocui/key_test.go",
+      "pkg/gocui/modified_click_test.go",
+      "pkg/gocui/mouse_binding_test.go",
+      "pkg/gocui/mouse_capture_test.go",
+      "pkg/gocui/parent_view_test.go",
+      "pkg/gocui/scrollbar_test.go",
+      "pkg/gocui/search_test.go",
+      "pkg/gocui/suspend_test.go",
+      "pkg/gocui/task_manager_test.go",
+      "pkg/gocui/tcell_driver_test.go",
+      "pkg/gocui/text_area_test.go",
+      "pkg/gocui/ui_thread_test.go",
+      "pkg/gocui/user_event_queue_test.go",
+      "pkg/gocui/view_test.go",
+      "pkg/gui/context/context_test.go",
+      "pkg/gui/context/list_renderer_test.go",
+      "pkg/gui/context/local_commits_context_test.go",
+      "pkg/gui/controllers/diff_paths_test.go",
+      "pkg/gui/controllers/helpers/branch_stack_test.go",
+      "pkg/gui/controllers/helpers/commits_helper_test.go",
+      "pkg/gui/controllers/helpers/confirmation_helper_test.go",
+      "pkg/gui/controllers/helpers/diff_line_helper_test.go",
+      "pkg/gui/controllers/helpers/diff_line_parser_test.go",
+      "pkg/gui/controllers/helpers/diff_line_queries_test.go",
+      "pkg/gui/controllers/helpers/diff_stat_links_test.go",
+      "pkg/gui/controllers/helpers/drag_autoscroller_test.go",
+      "pkg/gui/controllers/helpers/fixup_helper_test.go",
+      "pkg/gui/controllers/helpers/refresh_helper_test.go",
+      "pkg/gui/controllers/helpers/repos_helper_test.go",
+      "pkg/gui/controllers/helpers/upstream_helper_test.go",
+      "pkg/gui/controllers/helpers/window_arrangement_helper_test.go",
+      "pkg/gui/controllers/helpers/worktree_helper_test.go",
+      "pkg/gui/controllers/local_commits_controller_test.go",
+      "pkg/gui/controllers/main_view_controller_test.go",
+      "pkg/gui/controllers/patch_explorer_controller_test.go",
+      "pkg/gui/controllers/remotes_controller_test.go",
+      "pkg/gui/controllers/scroll_off_margin_test.go",
+      "pkg/gui/filetree/build_tree_test.go",
+      "pkg/gui/filetree/commit_file_tree_view_model_test.go",
+      "pkg/gui/filetree/file_node_test.go",
+      "pkg/gui/filetree/file_tree_test.go",
+      "pkg/gui/filetree/file_tree_view_model_test.go",
+      "pkg/gui/filetree/node_test.go",
+      "pkg/gui/layout_test.go",
+      "pkg/gui/mergeconflicts/find_conflicts_test.go",
+      "pkg/gui/mergeconflicts/state_test.go",
+      "pkg/gui/presentation/authors/authors_test.go",
+      "pkg/gui/presentation/branches_test.go",
+      "pkg/gui/presentation/commits_test.go",
+      "pkg/gui/presentation/files_test.go",
+      "pkg/gui/presentation/graph/branch_drawing_test.go",
+      "pkg/gui/presentation/graph/graph_test.go",
+      "pkg/gui/presentation/icons/file_icons_test.go",
+      "pkg/gui/presentation/reflog_commits_test.go",
+      "pkg/gui/presentation/worktrees_test.go",
+      "pkg/gui/services/custom_commands/menu_generator_test.go",
+      "pkg/gui/side_panels_test.go",
+      "pkg/gui/style/style_test.go",
+      "pkg/gui/tasks_adapter_test.go",
+      "pkg/gui/types/version_number_test.go",
+      "pkg/i18n/i18n_test.go",
+      "pkg/integration/clients/go_test.go",
+      "pkg/integration/components/test_test.go",
+      "pkg/jsonschema/generate_test.go",
+      "pkg/snake/snake_test.go",
+      "pkg/tasks/async_handler_test.go",
+      "pkg/tasks/read_request_queue_test.go",
+      "pkg/tasks/tasks_test.go",
+      "pkg/theme/gocui_test.go",
+      "pkg/theme/style_test.go",
+      "pkg/utils/color_test.go",
+      "pkg/utils/date_test.go",
+      "pkg/utils/formatting_test.go",
+      "pkg/utils/goroutines_test.go",
+      "pkg/utils/history_buffer_test.go",
+      "pkg/utils/io_test.go",
+      "pkg/utils/lines_test.go",
+      "pkg/utils/once_writer_test.go",
+      "pkg/utils/project_root_test.go",
+      "pkg/utils/rebase_todo_test.go",
+      "pkg/utils/regexp_test.go",
+      "pkg/utils/search_test.go",
+      "pkg/utils/slice_test.go",
+      "pkg/utils/template_test.go",
+      "pkg/utils/thread_safe_map_test.go",
+      "pkg/utils/utils_test.go",
+      "pkg/utils/yaml_utils/yaml_utils_test.go"
+    ],
+    "test_command": [
+      "sh",
+      "-c",
+      "go test ./... -short"
+    ],
+    "build_command": [
+      "sh",
+      "-c",
+      "go build ./..."
+    ],
+    "dependency_command": [
+      "sh",
+      "-c",
+      "go mod download"
+    ]
+  },
+  "execution_backend": "docker",
+  "docker": {
+    "image": "repo-repair/sandbox:latest",
+    "availability": {
+      "command": [
+        "docker",
+        "info",
+        "--format",
+        "{{.ServerVersion}}"
+      ],
+      "exit_code": 0,
+      "stdout": "25.0.3\n",
+      "stderr": "",
+      "timeout": false
+    },
+    "image_status": {
+      "command": [
+        "docker",
+        "image",
+        "inspect",
+        "repo-repair/sandbox:latest"
+      ],
+      "exit_code": 0,
+      "stdout": "[\n    {\n        \"Id\": \"sha256:8bf47636d38d63c75f0a4f910dd14dbc3a7b52cdf28136c0f69588c6554384fa\",\n        \"RepoTags\": [\n            \"repo-repair/sandbox:latest\"\n        ],\n        \"RepoDigests\": [],\n        \"Parent\": \"\",\n        \"Comment\": \"buildkit.dockerfile.v0\",\n        \"Created\": \"2026-12-02T04:08:58.498032524-07:00\",\n        \"Container\": \"\",\n        \"ContainerConfig\": {\n            \"Hostname\": \"\",\n            \"Domainname\": \"\",\n            \"User\": \"\",\n            \"AttachStdin\": false,\n            \"AttachStdout\": false,\n            \"AttachStderr\": false,\n            \"Tty\": false,\n            \"OpenStdin\": false,\n            \"StdinOnce\": false,\n            \"Env\": null,\n            \"Cmd\": null,\n            \"Image\": \"\",\n            \"Volumes\": null,\n            \"WorkingDir\": \"\",\n            \"Entrypoint\": null,\n            \"OnBuild\": null,\n            \"Labels\": null\n        },\n        \"DockerVersion\": \"\",\n        \"Author\": \"\",\n        \"Config\": {\n            \"Hostname\": \"\",\n            \"Domainname\": \"\",\n            \"User\": \"\",\n            \"AttachStdin\": false,\n            \"AttachStdout\": false,\n            \"AttachStderr\": false,\n            \"Tty\": false,\n            \"OpenStdin\": false,\n            \"StdinOnce\": false,\n            \"Env\": [\n                \"PATH=/usr/local/cargo/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin\",\n                \"DEBIAN_FRONTEND=noninteractive\",\n                \"GOTOOLCHAIN=auto\",\n                \"RUSTUP_HOME=/usr/local/rustup\",\n                \"CARGO_HOME=/usr/local/cargo\"\n            ],\n            \"Cmd\": [\n                \"/bin/bash\"\n            ],\n            \"Image\": \"\",\n            \"Volumes\": null,\n            \"WorkingDir\": \"\",\n            \"Entrypoint\": null,\n            \"OnBuild\": null,\n            \"Labels\": {\n                \"org.opencontainers.image.created\": \"2026-11-23T15:48:40.751463+00:00\",\n                \"org.opencontainers.image.description\": \"The Ubuntu container image maintained by Canonical\\n\\nUbuntu is a Debian-based Linux operating system that runs from the desktop to the cloud, to all your internet connected things.\\nIt is the world's most popular operating system across public clouds and OpenStack clouds.\\nIt is the number one platform for containers; from Docker to Kubernetes to LXD, Ubuntu can run your containers at scale.\\nFast, secure and simple, Ubuntu powers millions of PCs worldwide.\\n\",\n                \"org.opencontainers.image.title\": \"ubuntu\",\n                \"org.opencontainers.image.version\": \"26.04\"\n            }\n        },\n        \"Architecture\": \"amd64\",\n        \"Os\": \"linux\",\n        \"Size\": 1765344394,\n        \"GraphDriver\": {\n            \"Data\": {\n                \"LowerDir\": \"/data/docker/overlay2/l05iwqxgtgrw4acrn2wnie1ca/diff:/data/docker/overlay2/7c29d9c4f68fa957130558c0e2e7d9b5414086905346abc9b9b5e4202b072eef/diff:/data/docker/overlay2/8acbac9b9b57e388430473e86852fd18b62953823ec51ec058bea1bc8f36513b/diff\",\n                \"MergedDir\": \"/data/docker/overlay2/tetmyxhquwudod5fwh39wyl2z/merged\",\n                \"UpperDir\": \"/data/docker/overlay2/tetmyxhquwudod5fwh39wyl2z/diff\",\n                \"WorkDir\": \"/data/docker/overlay2/tetmyxhquwudod5fwh39wyl2z/work\"\n            },\n            \"Name\": \"overlay2\"\n        },\n        \"RootFS\": {\n            \"Type\": \"layers\",\n            \"Layers\": [\n                \"sha256:3c7800c452bd4c947dec045a278222202f8c9ab67626452146456aa02ca85676\",\n                \"sha256:2faec1a7ba5675d02a8054de36490762767e2835908df06b02bb211480fea98c\",\n                \"sha256:5961e71dce772c9603723e9265f856dbc0531e19976e2d90d3ca8228d2c32e56\",\n                \"sha256:83b9bd6fcf1111ff8e16f7d4b5f18b7c14f6fd126f4b36fb3f0118b092e401c4\"\n            ]\n        },\n        \"Metadata\": {\n            \"LastTagTime\": \"2026-12-02T04:09:05.16918959-07:00\"\n        }\n    }\n]\n",
+      "stderr": "",
+      "timeout": false
+    },
+    "mount_check": {
+      "command": [
+        "test",
+        "-f",
+        "go.mod"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "",
+      "timeout": false
+    }
+  },
+  "command_plan": {
+    "dependency_command": [
+      "sh",
+      "-c",
+      "go mod download"
+    ],
+    "build_command": [
+      "sh",
+      "-c",
+      "go build ./..."
+    ],
+    "test_command": [
+      "sh",
+      "-c",
+      "go test ./... -short"
+    ]
+  },
+  "environment_setup": {
+    "command": [
+      "true"
+    ],
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": "",
+    "timeout": false
+  },
+  "setup": {
+    "command": [
+      "sh",
+      "-c",
+      "go mod download"
+    ],
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": "",
+    "timeout": false
+  },
+  "initial": {
+    "app": {
+      "command": [
+        "sh",
+        "-c",
+        "go build ./..."
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "",
+      "timeout": false
+    },
+    "tests": {
+      "command": [
+        "sh",
+        "-c",
+        "go test ./... -short"
+      ],
+      "exit_code": 0,
+      "stdout": "?   \tgithub.com/jesseduffield/lazygit\t[no test files]\n?   \tgithub.com/jesseduffield/lazygit/cmd/author_colors_repo\t[no test files]\n?   \tgithub.com/jesseduffield/lazygit/cmd/i18n\t[no test files]\n?   \tgithub.com/jesseduffield/lazygit/cmd/integration_test\t[no test files]\n?   \tgithub.com/jesseduffield/lazygit/pkg/app\t[no test files]\n?   \tgithub.com/jesseduffield/lazygit/pkg/app/daemon\t[no test files]\n?   \tgithub.com/jesseduffield/lazygit/pkg/app/types\t[no test files]\nok  \tgithub.com/jesseduffield/lazygit/pkg/cheatsheet\t0.011s\nok  \tgithub.com/jesseduffield/lazygit/pkg/commands\t0.010s\nok  \tgithub.com/jesseduffield/lazygit/pkg/commands/direnv\t0.010s\nok  \tgithub.com/jesseduffield/lazygit/pkg/commands/git_commands\t0.130s\nok  \tgithub.com/jesseduffield/lazygit/pkg/commands/git_config\t0.008s\nok  \tgithub.com/jesseduffield/lazygit/pkg/commands/hosting_service\t0.012s\nok  \tgithub.com/jesseduffield/lazygit/pkg/commands/models\t0.008s\nok  \tgithub.com/jesseduffield/lazygit/pkg/commands/oscommands\t0.054s\nok  \tgithub.com/jesseduffield/lazygit/pkg/commands/patch\t0.010s\n?   \tgithub.com/jesseduffield/lazygit/pkg/common\t[no test files]\nok  \tgithub.com/jesseduffield/lazygit/pkg/config\t0.070s\n?   \tgithub.com/jesseduffield/lazygit/pkg/constants\t[no test files]\n?   \tgithub.com/jesseduffield/lazygit/pkg/env\t[no test files]\n?   \tgithub.com/jesseduffield/lazygit/pkg/fakes\t[no test files]\nok  \tgithub.com/jesseduffield/lazygit/pkg/gocui\t3.431s\nok  \tgithub.com/jesseduffield/lazygit/pkg/gui\t0.012s\nok  \tgithub.com/jesseduffield/lazygit/pkg/gui/context\t0.010s\n?   \tgithub.com/jesseduffield/lazygit/pkg/gui/context/traits\t[no test files]\nok  \tgithub.com/jesseduffield/lazygit/pkg/gui/controllers\t0.011s\nok  \tgithub.com/jesseduffield/lazygit/pkg/gui/controllers/helpers\t0.116s\nok  \tgithub.com/jesseduffield/lazygit/pkg/gui/filetree\t0.011s\nok  \tgithub.com/jesseduffield/lazygit/pkg/gui/mergeconflicts\t0.010s\n?   \tgithub.com/jesseduffield/lazygit/pkg/gui/modes/cherrypicking\t[no test files]\n?   \tgithub.com/jesseduffield/lazygit/pkg/gui/modes/diffing\t[no test files]\n?   \tgithub.com/jesseduffield/lazygit/pkg/gui/modes/filtering\t[no test files]\n?   \tgithub.com/jesseduffield/lazygit/pkg/gui/modes/marked_base_commit\t[no test files]\n?   \tgithub.com/jesseduffield/lazygit/pkg/gui/popup\t[no test files]\nok  \tgithub.com/jesseduffield/lazygit/pkg/gui/presentation\t0.019s\nok  \tgithub.com/jesseduffield/lazygit/pkg/gui/presentation/authors\t0.013s\nok  \tgithub.com/jesseduffield/lazygit/pkg/gui/presentation/graph\t0.163s\nok  \tgithub.com/jesseduffield/lazygit/pkg/gui/presentation/icons\t0.008s\nok  \tgithub.com/jesseduffield/lazygit/pkg/gui/services/custom_commands\t0.010s\n?   \tgithub.com/jesseduffield/lazygit/pkg/gui/status\t[no test files]\nok  \tgithub.com/jesseduffield/lazygit/pkg/gui/style\t0.009s\nok  \tgithub.com/jesseduffield/lazygit/pkg/gui/types\t0.009s\nok  \tgithub.com/jesseduffield/lazygit/pkg/i18n\t0.019s\nok  \tgithub.com/jesseduffield/lazygit/pkg/integration/clients\t0.013s\n?   \tgithub.com/jesseduffield/lazygit/pkg/integration/clients/injector\t[no test files]\nok  \tgithub.com/jesseduffield/lazygit/pkg/integration/components\t0.041s\n?   \tgithub.com/jesseduffield/lazygit/pkg/integration/tests\t[no test files]\n?   \tgithub.com/jesseduffield/lazygit/pkg/integration/tests/bisect\t[no test files]\n?   \tgithub.com/jesseduffield/lazygit/pkg/integration/tests/branch\t[no test files]\n?   \tgithub.com/jesseduffield/lazygit/pkg/integration/tests/cherry_pick\t[no test files]\n?   \tgithub.com/jesseduffield/lazygit/pkg/integration/tests/commit\t[no test files]\n?   \tgithub.com/jesseduffield/lazygit/pkg/integration/tests/config\t[no test files]\n?   \tgithub.com/jesseduffield/lazygit/pkg/integration/tests/conflicts\t[no test files]\n?   \tgithub.com/jesseduffield/lazygit/pkg/integration/tests/custom_commands\t[no test files]\n?   \tgithub.com/jesseduffield/lazygit/pkg/integration/tests/demo\t[no test files]\n?   \tgithub.com/jesseduffield/lazygit/pkg/integration/tests/diff\t[no test files]\n?   \tgithub.com/jesseduffield/lazygit/pkg/integration/tests/file\t[no test files]\n?   \tgithub.com/jesseduffield/lazygit/pkg/integration/tests/filter_and_search\t[no test files]\n?   \tgithub.com/jesseduffield/lazygit/pkg/integration/tests/filter_by_author\t[no test files]\n?   \tgithub.com/jesseduffield/lazygit/pkg/integration/tests/filter_by_path\t[no test files]\n?   \tgithub.com/jesseduffield/lazygit/pkg/integration/tests/interactive_rebase\t[no test files]\n?   \tgithub.com/jesseduffield/lazygit/pkg/integration/tests/main_view\t[no test files]\n?   \tgithub.com/jesseduffield/lazygit/pkg/integration/tests/misc\t[no test files]\n?   \tgithub.com/jesseduffield/lazygit/pkg/integration/tests/patch_building\t[no test files]\n?   \tgithub.com/jesseduffield/lazygit/pkg/integration/tests/reflog\t[no test files]\n?   \tgithub.com/jesseduffield/lazygit/pkg/integration/tests/remote\t[no test files]\n?   \tgithub.com/jesseduffield/lazygit/pkg/integration/tests/shared\t[no test files]\n?   \tgithub.com/jesseduffield/lazygit/pkg/integration/tests/shell_commands\t[no test files]\n?   \tgithub.com/jesseduffield/lazygit/pkg/integration/tests/stash\t[no test files]\n?   \tgithub.com/jesseduffield/lazygit/pkg/integration/tests/status\t[no test files]\n?   \tgithub.com/jesseduffield/lazygit/pkg/integration/tests/submodule\t[no test files]\n?   \tgithub.com/jesseduffield/lazygit/pkg/integration/tests/sync\t[no test files]\n?   \tgithub.com/jesseduffield/lazygit/pkg/integration/tests/tag\t[no test files]\n?   \tgithub.com/jesseduffield/lazygit/pkg/integration/tests/ui\t[no test files]\n?   \tgithub.com/jesseduffield/lazygit/pkg/integration/tests/undo\t[no test files]\n?   \tgithub.com/jesseduffield/lazygit/pkg/integration/tests/worktree\t[no test files]\n?   \tgithub.com/jesseduffield/lazygit/pkg/integration/types\t[no test files]\nok  \tgithub.com/jesseduffield/lazygit/pkg/jsonschema\t0.009s\n?   \tgithub.com/jesseduffield/lazygit/pkg/logs\t[no test files]\n?   \tgithub.com/jesseduffield/lazygit/pkg/logs/tail\t[no test files]\nok  \tgithub.com/jesseduffield/lazygit/pkg/snake\t0.011s\nok  \tgithub.com/jesseduffield/lazygit/pkg/tasks\t1.928s\nok  \tgithub.com/jesseduffield/lazygit/pkg/theme\t0.009s\n?   \tgithub.com/jesseduffield/lazygit/pkg/updates\t[no test files]\nok  \tgithub.com/jesseduffield/lazygit/pkg/utils\t0.371s\nok  \tgithub.com/jesseduffield/lazygit/pkg/utils/yaml_utils\t0.010s\n",
+      "stderr": "",
+      "timeout": false
+    }
+  },
+  "final": {
+    "app": {
+      "command": [
+        "sh",
+        "-c",
+        "go build ./..."
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "",
+      "timeout": false
+    },
+    "tests": {
+      "command": [
+        "sh",
+        "-c",
+        "go test ./... -short"
+      ],
+      "exit_code": 0,
+      "stdout": "?   \tgithub.com/jesseduffield/lazygit\t[no test files]\n?   \tgithub.com/jesseduffield/lazygit/cmd/author_colors_repo\t[no test files]\n?   \tgithub.com/jesseduffield/lazygit/cmd/i18n\t[no test files]\n?   \tgithub.com/jesseduffield/lazygit/cmd/integration_test\t[no test files]\n?   \tgithub.com/jesseduffield/lazygit/pkg/app\t[no test files]\n?   \tgithub.com/jesseduffield/lazygit/pkg/app/daemon\t[no test files]\n?   \tgithub.com/jesseduffield/lazygit/pkg/app/types\t[no test files]\nok  \tgithub.com/jesseduffield/lazygit/pkg/cheatsheet\t0.011s\nok  \tgithub.com/jesseduffield/lazygit/pkg/commands\t0.010s\nok  \tgithub.com/jesseduffield/lazygit/pkg/commands/direnv\t0.010s\nok  \tgithub.com/jesseduffield/lazygit/pkg/commands/git_commands\t0.130s\nok  \tgithub.com/jesseduffield/lazygit/pkg/commands/git_config\t0.008s\nok  \tgithub.com/jesseduffield/lazygit/pkg/commands/hosting_service\t0.012s\nok  \tgithub.com/jesseduffield/lazygit/pkg/commands/models\t0.008s\nok  \tgithub.com/jesseduffield/lazygit/pkg/commands/oscommands\t0.054s\nok  \tgithub.com/jesseduffield/lazygit/pkg/commands/patch\t0.010s\n?   \tgithub.com/jesseduffield/lazygit/pkg/common\t[no test files]\nok  \tgithub.com/jesseduffield/lazygit/pkg/config\t0.070s\n?   \tgithub.com/jesseduffield/lazygit/pkg/constants\t[no test files]\n?   \tgithub.com/jesseduffield/lazygit/pkg/env\t[no test files]\n?   \tgithub.com/jesseduffield/lazygit/pkg/fakes\t[no test files]\nok  \tgithub.com/jesseduffield/lazygit/pkg/gocui\t3.431s\nok  \tgithub.com/jesseduffield/lazygit/pkg/gui\t0.012s\nok  \tgithub.com/jesseduffield/lazygit/pkg/gui/context\t0.010s\n?   \tgithub.com/jesseduffield/lazygit/pkg/gui/context/traits\t[no test files]\nok  \tgithub.com/jesseduffield/lazygit/pkg/gui/controllers\t0.011s\nok  \tgithub.com/jesseduffield/lazygit/pkg/gui/controllers/helpers\t0.116s\nok  \tgithub.com/jesseduffield/lazygit/pkg/gui/filetree\t0.011s\nok  \tgithub.com/jesseduffield/lazygit/pkg/gui/mergeconflicts\t0.010s\n?   \tgithub.com/jesseduffield/lazygit/pkg/gui/modes/cherrypicking\t[no test files]\n?   \tgithub.com/jesseduffield/lazygit/pkg/gui/modes/diffing\t[no test files]\n?   \tgithub.com/jesseduffield/lazygit/pkg/gui/modes/filtering\t[no test files]\n?   \tgithub.com/jesseduffield/lazygit/pkg/gui/modes/marked_base_commit\t[no test files]\n?   \tgithub.com/jesseduffield/lazygit/pkg/gui/popup\t[no test files]\nok  \tgithub.com/jesseduffield/lazygit/pkg/gui/presentation\t0.019s\nok  \tgithub.com/jesseduffield/lazygit/pkg/gui/presentation/authors\t0.013s\nok  \tgithub.com/jesseduffield/lazygit/pkg/gui/presentation/graph\t0.163s\nok  \tgithub.com/jesseduffield/lazygit/pkg/gui/presentation/icons\t0.008s\nok  \tgithub.com/jesseduffield/lazygit/pkg/gui/services/custom_commands\t0.010s\n?   \tgithub.com/jesseduffield/lazygit/pkg/gui/status\t[no test files]\nok  \tgithub.com/jesseduffield/lazygit/pkg/gui/style\t0.009s\nok  \tgithub.com/jesseduffield/lazygit/pkg/gui/types\t0.009s\nok  \tgithub.com/jesseduffield/lazygit/pkg/i18n\t0.019s\nok  \tgithub.com/jesseduffield/lazygit/pkg/integration/clients\t0.013s\n?   \tgithub.com/jesseduffield/lazygit/pkg/integration/clients/injector\t[no test files]\nok  \tgithub.com/jesseduffield/lazygit/pkg/integration/components\t0.041s\n?   \tgithub.com/jesseduffield/lazygit/pkg/integration/tests\t[no test files]\n?   \tgithub.com/jesseduffield/lazygit/pkg/integration/tests/bisect\t[no test files]\n?   \tgithub.com/jesseduffield/lazygit/pkg/integration/tests/branch\t[no test files]\n?   \tgithub.com/jesseduffield/lazygit/pkg/integration/tests/cherry_pick\t[no test files]\n?   \tgithub.com/jesseduffield/lazygit/pkg/integration/tests/commit\t[no test files]\n?   \tgithub.com/jesseduffield/lazygit/pkg/integration/tests/config\t[no test files]\n?   \tgithub.com/jesseduffield/lazygit/pkg/integration/tests/conflicts\t[no test files]\n?   \tgithub.com/jesseduffield/lazygit/pkg/integration/tests/custom_commands\t[no test files]\n?   \tgithub.com/jesseduffield/lazygit/pkg/integration/tests/demo\t[no test files]\n?   \tgithub.com/jesseduffield/lazygit/pkg/integration/tests/diff\t[no test files]\n?   \tgithub.com/jesseduffield/lazygit/pkg/integration/tests/file\t[no test files]\n?   \tgithub.com/jesseduffield/lazygit/pkg/integration/tests/filter_and_search\t[no test files]\n?   \tgithub.com/jesseduffield/lazygit/pkg/integration/tests/filter_by_author\t[no test files]\n?   \tgithub.com/jesseduffield/lazygit/pkg/integration/tests/filter_by_path\t[no test files]\n?   \tgithub.com/jesseduffield/lazygit/pkg/integration/tests/interactive_rebase\t[no test files]\n?   \tgithub.com/jesseduffield/lazygit/pkg/integration/tests/main_view\t[no test files]\n?   \tgithub.com/jesseduffield/lazygit/pkg/integration/tests/misc\t[no test files]\n?   \tgithub.com/jesseduffield/lazygit/pkg/integration/tests/patch_building\t[no test files]\n?   \tgithub.com/jesseduffield/lazygit/pkg/integration/tests/reflog\t[no test files]\n?   \tgithub.com/jesseduffield/lazygit/pkg/integration/tests/remote\t[no test files]\n?   \tgithub.com/jesseduffield/lazygit/pkg/integration/tests/shared\t[no test files]\n?   \tgithub.com/jesseduffield/lazygit/pkg/integration/tests/shell_commands\t[no test files]\n?   \tgithub.com/jesseduffield/lazygit/pkg/integration/tests/stash\t[no test files]\n?   \tgithub.com/jesseduffield/lazygit/pkg/integration/tests/status\t[no test files]\n?   \tgithub.com/jesseduffield/lazygit/pkg/integration/tests/submodule\t[no test files]\n?   \tgithub.com/jesseduffield/lazygit/pkg/integration/tests/sync\t[no test files]\n?   \tgithub.com/jesseduffield/lazygit/pkg/integration/tests/tag\t[no test files]\n?   \tgithub.com/jesseduffield/lazygit/pkg/integration/tests/ui\t[no test files]\n?   \tgithub.com/jesseduffield/lazygit/pkg/integration/tests/undo\t[no test files]\n?   \tgithub.com/jesseduffield/lazygit/pkg/integration/tests/worktree\t[no test files]\n?   \tgithub.com/jesseduffield/lazygit/pkg/integration/types\t[no test files]\nok  \tgithub.com/jesseduffield/lazygit/pkg/jsonschema\t0.009s\n?   \tgithub.com/jesseduffield/lazygit/pkg/logs\t[no test files]\n?   \tgithub.com/jesseduffield/lazygit/pkg/logs/tail\t[no test files]\nok  \tgithub.com/jesseduffield/lazygit/pkg/snake\t0.011s\nok  \tgithub.com/jesseduffield/lazygit/pkg/tasks\t1.928s\nok  \tgithub.com/jesseduffield/lazygit/pkg/theme\t0.009s\n?   \tgithub.com/jesseduffield/lazygit/pkg/updates\t[no test files]\nok  \tgithub.com/jesseduffield/lazygit/pkg/utils\t0.371s\nok  \tgithub.com/jesseduffield/lazygit/pkg/utils/yaml_utils\t0.010s\n",
+      "stderr": "",
+      "timeout": false
+    }
+  },
+  "no_repair_needed": true,
+  "metrics": {
+    "wall_clock_seconds": 37.15,
+    "model_api_seconds": 4.86,
+    "model_request_count": 1,
+    "token_usage": {
+      "source": "tiktoken_cl100k_base_estimate",
+      "available": true,
+      "prompt_tokens": 20375,
+      "completion_tokens": 30,
+      "total_tokens": 20405
+    },
+    "token_usage_by_agent": {
+      "fixer": {
+        "source": "no_model_requests",
+        "available": true,
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "total_tokens": 0
+      },
+      "judge": {
+        "source": "tiktoken_cl100k_base_estimate",
+        "available": true,
+        "prompt_tokens": 20375,
+        "completion_tokens": 30,
+        "total_tokens": 20405
+      }
+    },
+    "correct_repair_rate": {
+      "correct_repairs": 0,
+      "evaluated_runs": 0,
+      "percentage": null
+    }
+  },
+  "agent_log_file": "agent_logs.json"
+}
